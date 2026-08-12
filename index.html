@@ -1,83 +1,223 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Student Registration Portal - Enroll in leading tech courses quickly and securely.">
+    <title>Student Registration Portal | Academic Enrollment</title>
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
-	
 </head>
-
 <body>
-
-<form action="/register" method="POST">
-
-
-
-<h2>Student Registration Form</h2>
-
-    <div>
-        <label>Name</label><br>
-        <input type="text" name="name" required>
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
     </div>
 
-    <br>
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Top Navigation / Header Bar -->
+        <header class="portal-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>EduPortal</h1>
+                    <span>Student Information System</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button type="button" class="btn-records" id="openRecordsBtn">
+                    <i class="fa-solid fa-users"></i>
+                    <span>View Registered</span>
+                    <span class="badge" id="registeredCountBadge">0</span>
+                </button>
+            </div>
+        </header>
 
-    <div>
-        <label>Email</label><br>
-        <input type="email" name="email" required>
+        <!-- Main Form Card -->
+        <main class="form-wrapper">
+            <div class="glass-card">
+                <div class="card-header">
+                    <div class="badge-pill">
+                        <i class="fa-solid fa-id-card"></i> Admission Form
+                    </div>
+                    <h2>Student Registration</h2>
+                    <p>Please enter accurate details to complete your academic course enrollment.</p>
+                </div>
+
+                <form id="registrationForm" novalidate>
+                    
+                    <!-- Row 1: Name & Email -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">
+                                <i class="fa-regular fa-user"></i> Full Name <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="text" id="name" name="name" placeholder="e.g. Krishi Patel" required autocomplete="name">
+                                <i class="fa-solid fa-check-circle field-valid-icon"></i>
+                            </div>
+                            <span class="field-error" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fa-regular fa-envelope"></i> Email Address <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="email" id="email" name="email" placeholder="e.g. krishi@example.com" required autocomplete="email">
+                                <i class="fa-solid fa-check-circle field-valid-icon"></i>
+                            </div>
+                            <span class="field-error" id="emailError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Contact & Course -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contact">
+                                <i class="fa-solid fa-phone"></i> Phone Number <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="tel" id="contact" name="contact" placeholder="e.g. 9876543210" required autocomplete="tel">
+                                <i class="fa-solid fa-check-circle field-valid-icon"></i>
+                            </div>
+                            <span class="field-error" id="contactError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="course">
+                                <i class="fa-solid fa-book-open"></i> Select Course <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper select-wrapper">
+                                <select id="course" name="course" required>
+                                    <option value="" disabled selected>-- Choose your specialization --</option>
+                                    <option value="Computer Applications & IT">💻 Computer Applications & IT (CA&IT)</option>
+                                    <option value="Data Science & Analytics">📊 Data Science & Analytics</option>
+                                    <option value="Cyber Security & Defense">🛡️ Cyber Security & Forensics</option>
+                                    <option value="Machine Learning & AI">🤖 Machine Learning & Artificial Intelligence</option>
+                                    <option value="Full Stack Web Development">🌐 Full Stack Web Development</option>
+                                    <option value="Cloud Computing & DevOps">☁️ Cloud Computing & DevOps</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-arrow"></i>
+                            </div>
+                            <span class="field-error" id="courseError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Gender Selection (Radio Cards) -->
+                    <div class="form-group">
+                        <label>
+                            <i class="fa-solid fa-venus-mars"></i> Gender <span class="required">*</span>
+                        </label>
+                        <div class="gender-options">
+                            <label class="gender-card">
+                                <input type="radio" name="gender" value="Male" required>
+                                <div class="card-content">
+                                    <i class="fa-solid fa-mars"></i>
+                                    <span>Male</span>
+                                </div>
+                            </label>
+
+                            <label class="gender-card">
+                                <input type="radio" name="gender" value="Female">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-venus"></i>
+                                    <span>Female</span>
+                                </div>
+                            </label>
+
+                            <label class="gender-card">
+                                <input type="radio" name="gender" value="Other">
+                                <div class="card-content">
+                                    <i class="fa-solid fa-genderless"></i>
+                                    <span>Other</span>
+                                </div>
+                            </label>
+                        </div>
+                        <span class="field-error" id="genderError"></span>
+                    </div>
+
+                    <!-- Row 4: Address -->
+                    <div class="form-group">
+                        <label for="address">
+                            <i class="fa-solid fa-location-dot"></i> Permanent Address <span class="required">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <textarea id="address" name="address" rows="3" placeholder="Enter complete residential address, city, and pincode..." required></textarea>
+                        </div>
+                        <span class="field-error" id="addressError"></span>
+                    </div>
+
+                    <!-- Submit & Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="resetBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                        
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            <span class="btn-text">Submit Registration</span>
+                            <i class="fa-solid fa-arrow-right btn-icon"></i>
+                            <div class="spinner" id="btnSpinner"></div>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </main>
+
+        <footer class="portal-footer">
+            <p>© 2026 Student Registration System. Hosted securely on <strong>Vercel</strong> with <strong>MongoDB</strong>.</p>
+        </footer>
     </div>
 
-    <br>
+    <!-- Slide-Over Records Drawer / Modal -->
+    <div class="records-modal-overlay" id="recordsModal">
+        <div class="records-modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <h3>Registered Students List</h3>
+                </div>
+                <button type="button" class="btn-close-modal" id="closeRecordsBtn" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
 
-    <div>
-        <label>Address</label><br>
-        <textarea name="address" required></textarea>
+            <div class="modal-search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchStudentsInput" placeholder="Search by name, email, or course...">
+                <button type="button" class="btn-refresh" id="refreshStudentsBtn" title="Refresh List">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </button>
+            </div>
+
+            <div class="modal-body" id="studentsListContainer">
+                <div class="loading-students">
+                    <div class="spinner-large"></div>
+                    <p>Fetching records from MongoDB...</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <br>
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
 
-    <div>
-        <label>Contact</label><br>
-        <input type="text" name="contact" required>
-    </div>
-
-    <br>
-
-    <div>
-        <label>Gender</label><br>
-
-        <input type="radio" name="gender" value="Male" required> Male
-
-        <input type="radio" name="gender" value="Female"> Female
-    </div>
-
-    <br>
-
-    <div>
-        <label>Course</label><br>
-
-        <select name="course" required>
-
-            <option value="">Select Course</option>
-
-            <option>CA&IT</option>
-
-            <option>Data Science</option>
-
-            <option>Cyber Security</option>
-
-            <option>Machine Learning</option>
-
-        </select>
-    </div>
-
-    <br>
-
-    <button type="submit">Submit</button>
-
-</form>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
