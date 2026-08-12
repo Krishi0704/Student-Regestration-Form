@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <link rel="stylesheet" href="style.css">
+	
+</head>
+
+<body>
+
+<form action="/register" method="POST">
+
+
+
+<h2>Student Registration Form</h2>
+
+    <div>
+        <label>Name</label><br>
+        <input type="text" name="name" required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Email</label><br>
+        <input type="email" name="email" required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Address</label><br>
+        <textarea name="address" required></textarea>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Contact</label><br>
+        <input type="text" name="contact" required>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Gender</label><br>
+
+        <input type="radio" name="gender" value="Male" required> Male
+
+        <input type="radio" name="gender" value="Female"> Female
+    </div>
+
+    <br>
+
+    <div>
+        <label>Course</label><br>
+
+        <select name="course" required>
+
+            <option value="">Select Course</option>
+
+            <option>CA&IT</option>
+
+            <option>Data Science</option>
+
+            <option>Cyber Security</option>
+
+            <option>Machine Learning</option>
+
+        </select>
+    </div>
+
+    <br>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<script src="script.js"></script>
+
+</body>
+</html>
